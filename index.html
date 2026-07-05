@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My First Frontend Page</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #161f35;
+      --text: #e9f1ff;
+      --accent: #3a8dff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #0f1532 0%, #0b1220 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+    }
+
+    .card {
+      width: min(760px, 100%);
+      background: var(--card);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 20px 45px rgba(0,0,0,.35);
+    }
+
+    h1 {
+      margin: 0 0 0.75rem 0;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      color: #fff;
+    }
+
+    p { line-height: 1.6; margin: 0 0 1.25rem 0; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      background: var(--accent);
+      color: white;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.75rem 1.25rem;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform .15s ease, filter .15s ease;
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+    .info {
+      margin-top: 1rem;
+      background: rgba(26, 36, 60, .7);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 1rem;
+      font-size: 0.95rem;
+    }
+
+    pre { margin: 0; overflow-x: auto; }
+
+  </style>
+</head>
+<body>
+  <article class="card">
+    <h1>Welcome, Junior Frontend Developer!</h1>
+    <p>This is your starter page. You can copy this file and update the content to practice HTML, CSS, and JavaScript.</p>
+    <button class="btn" id="magicBtn">Click me</button>
+    <div class="info" id="output">Click the button to see interaction with JavaScript.</div>
+
+    <section style="margin-top: 1.25rem;">
+      <h2>Next steps</h2>
+      <ul>
+        <li>Create a new file <code>script.js</code> and move JS code there.</li>
+        <li>Add your own styles in a separate <code>styles.css</code> file.</li>
+        <li>Try making this responsive on mobile using media queries.</li>
+        <li><a href="about.html" class="btn">Go to About Me page</a></li>
+      </ul>
+    </section>
+  </article>
+
+  <script>
+    const btn = document.getElementById('magicBtn');
+    const output = document.getElementById('output');
+    let count = 0;
+
+    btn.addEventListener('click', () => {
+      count += 1;
+      output.textContent = `Great job! You clicked the button ${count} time${count === 1 ? '' : 's'}.`;
+      output.style.borderColor = count % 2 === 0 ? '#70e0ff' : '#ffdd57';
+    });
+  </script>
+</body>
+</html>
